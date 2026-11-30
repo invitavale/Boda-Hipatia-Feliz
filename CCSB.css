@@ -3531,3 +3531,47 @@ body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; }
         #F8F2E3 0 2px, transparent 2px 4px, #F8F2E3 4px 5px, transparent 5px 8px,
         #F8F2E3 8px 11px, transparent 11px 12px);
 }
+
+
+/* ---------- Colores intercalados (los asigna applySectionTones en JAVAB.js) ---------- */
+html body .content > .tono-crema {
+    background-color: #F8F2E3 !important;
+    background-image:
+        radial-gradient(120% 70% at 50% 35%, rgba(255, 252, 244, 0.75) 0%, rgba(255, 252, 244, 0) 60%),
+        radial-gradient(90% 60% at 50% 110%, rgba(200, 196, 140, 0.22) 0%, rgba(200, 196, 140, 0) 70%) !important;
+    color: #33351A !important;
+}
+html body .content > .tono-olivo {
+    background-color: #4E5122 !important;
+    background-image:
+        radial-gradient(110% 70% at 50% 40%, rgba(169, 167, 110, 0.26) 0%, rgba(169, 167, 110, 0) 62%),
+        radial-gradient(140% 90% at 50% 120%, rgba(31, 32, 14, 0.55) 0%, rgba(31, 32, 14, 0) 70%) !important;
+    color: #F8F2E3 !important;
+}
+/* Títulos nítidos: sin halo borroso */
+html body .content > .tono-crema .section-title { color: #4E5122 !important; text-shadow: 0 0 10px rgba(251, 246, 234, 0.9) !important; }
+html body .content > .tono-crema .section-subtitle { color: #4A4D20 !important; text-shadow: 0 0 8px rgba(251, 246, 234, 0.95) !important; }
+html body .content > .tono-olivo .section-title { color: #E9E2BC !important; text-shadow: 0 2px 6px rgba(20, 21, 9, 0.45) !important; }
+html body .content > .tono-olivo .section-subtitle { color: #F8F2E3 !important; text-shadow: 0 1px 4px rgba(20, 21, 9, 0.4) !important; }
+/* Botones según el fondo */
+html body .content > .tono-crema .btn-wedding {
+    background: linear-gradient(135deg, #4E5122, #6B6E33) !important;
+    color: #F8F2E3 !important;
+}
+html body .content > .tono-olivo .btn-wedding {
+    background: linear-gradient(135deg, #DDD6AC, #F1EBCB) !important;
+    color: #33351A !important;
+}
+
+/* Sobre de Confirmar Asistencia (color original), dentro de un medallón como el de Regalos */
+.sobre-medallon {
+    display: flex; align-items: center; justify-content: center;
+    width: 170px; height: 170px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: #FBF6EA;
+    border: 1px solid rgba(221, 214, 172, 0.9);
+    box-shadow: 0 0 0 5px rgba(221, 214, 172, 0.14), 0 14px 28px -12px rgba(0, 0, 0, 0.6);
+}
+.sobre-medallon img { width: 92px; height: auto; display: block; margin-top: -6px; }
+@media (max-width: 480px) { .sobre-medallon { width: 156px; height: 156px; } .sobre-medallon img { width: 86px; } }

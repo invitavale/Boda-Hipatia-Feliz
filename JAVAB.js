@@ -168,6 +168,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeCountdown();
     initializeCarousel();
     initializeGuestGreeting();
+    applySectionTones();
     setupIntroEnvelope();
 
     setupMusic();
@@ -493,6 +494,28 @@ function initializeGuestGreeting() {
     section.style.display = 'block';
     const pd = document.getElementById('paseDivider');
     if (pd) pd.style.display = 'block';
+}
+
+// Colores intercalados: verde, crema, verde, crema... contando solo las
+// secciones visibles (la sección "Tu Pase" aparece o no según el link).
+// Cada divisor de pincel toma el color de la sección que viene debajo.
+function applySectionTones() {
+    const content = document.querySelector('.content');
+    if (!content) return;
+    const items = [...content.children].filter(el =>
+        (el.matches('section') || el.classList.contains('countdown-section')) &&
+        getComputedStyle(el).display !== 'none');
+    items.forEach((el, i) => {
+        const olivo = i % 2 === 0; // la primera (Faltan) es verde
+        el.classList.toggle('tono-olivo', olivo);
+        el.classList.toggle('tono-crema', !olivo);
+        let prev = el.previousElementSibling;
+        while (prev && !prev.classList.contains('section-divider')) prev = prev.previousElementSibling;
+        if (prev && !prev.classList.contains('a-pie')) {
+            prev.classList.toggle('a-oscuro', olivo);
+            prev.classList.toggle('a-claro', !olivo);
+        }
+    });
 }
 
 // Forzar limpieza de caches en clientes antiguos
