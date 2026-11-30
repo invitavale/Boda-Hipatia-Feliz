@@ -386,12 +386,11 @@ function openLocation(location) {
     }
 }
 
-// Álbum compartido de Google Fotos (antes: https://photos.app.goo.gl/p9PGQHWrvLG1Bpj28)
-// PENDIENTE: álbum compartido de José y Beliza
-const PHOTO_ALBUM_URL = 'https://photos.google.com/';
+// Álbum compartido de Google Fotos de Hipatia y Félix
+const PHOTO_ALBUM_URL = 'https://photos.app.goo.gl/HHXTs1X9UefsxCpj8';
 
 function sharePhotos() {
-    // Plantilla de muestra: el botón no abre nada
+    window.open(PHOTO_ALBUM_URL, '_blank', 'noopener');
 }
 
 // Código de vestimenta: imagen flotante (vive en regalo-modal.js)
@@ -418,10 +417,22 @@ function showGifts() {
     if (window.openGiftModal) window.openGiftModal();
 }
 
-// Confirmación de asistencia (Google Form)
-// (antes: https://docs.google.com/forms/d/e/1FAIpQLSdIYoM33yAkMmS4DZCRVmO9_IE0gZT4eEw8cV0r2PgWlYE0Ag/viewform?usp=header)
+// Confirmación de asistencia por WhatsApp (809-841-7415).
+// Si el invitado entró con su link personal, el mensaje incluye su nombre y cantidad.
+const RSVP_WHATSAPP = '18098417415';
+
 function confirmAttendance() {
-    // Plantilla de muestra: el botón no abre nada
+    const params = new URLSearchParams(window.location.search);
+    const nombre = (params.get('invitado') || params.get('invitados') ||
+        (params.get('familia') ? 'Familia ' + params.get('familia') : '')).trim();
+    const n = parseInt(params.get('n'), 10);
+
+    let msg = '¡Hola! Confirmo mi asistencia a la boda de Hipatia y Félix el sábado 9 de enero de 2027. 💍';
+    if (nombre) {
+        msg = `¡Hola! Confirmo mi asistencia a la boda de Hipatia y Félix el sábado 9 de enero de 2027. 💍\n\nInvitado: ${nombre}` +
+            (n > 0 ? `\nCantidad: ${n} persona${n > 1 ? 's' : ''}` : '');
+    }
+    window.open(`https://wa.me/${RSVP_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 }
 
 // Sistema de Toast
@@ -445,56 +456,43 @@ function showToast(title, message) {
 // del contenido, ver .hero-section y .content en CCSB.css), igual que en
 // boda100L. Ya no hace falta mover nada por JS en el scroll.
 
-// Saludo personalizado por invitado/familia, leído desde la URL.
+// Pase personal del invitado, leído desde la URL.
+// Se muestra en su propia sección "Tu Pase", justo arriba de Confirmar Asistencia.
 // Formatos soportados:
-//   ?invitados=Juan Arias,Yerianny Arias,Valery Arias
-//   ?familia=Arias
+//   ?invitado=Pimentel y Rumaldo&n=2
+//   ?invitados=Juan Arias,Yerianny Arias   (cantidad = nombres)
+//   ?familia=Arias&n=4
 function initializeGuestGreeting() {
     const params = new URLSearchParams(window.location.search);
-    const invitadosParam = params.get('invitados');
-    const familiaParam = params.get('familia');
+    const invitado = params.get('invitado');
+    const invitados = params.get('invitados');
+    const familia = params.get('familia');
+    const n = parseInt(params.get('n'), 10);
 
-    const section = document.getElementById('guestSection');
-    const badge = document.getElementById('guestBadge');
-    const subtitle = document.getElementById('guestSubtitle');
-    const greeting = document.getElementById('guestGreeting');
-    if (!section || !badge || !subtitle || !greeting) return;
-
-    let names = [];
-
-    if (invitadosParam) {
-        names = invitadosParam.split(',').map(n => decodeURIComponent(n.trim())).filter(Boolean);
-    } else if (familiaParam) {
-        names = [`Familia ${familiaParam.trim()}`];
+    let name = '';
+    let total = 0;
+    if (invitado) {
+        name = invitado.trim();
+        total = n > 0 ? n : 1;
+    } else if (invitados) {
+        const list = invitados.split(',').map(x => x.trim()).filter(Boolean);
+        name = list.length > 1 ? list.slice(0, -1).join(', ') + ' y ' + list[list.length - 1] : (list[0] || '');
+        total = list.length;
+    } else if (familia) {
+        name = `Familia ${familia.trim()}`;
+        total = n > 0 ? n : 1;
     }
+    if (!name) return;
 
-    if (names.length === 0) return;
-
-    // Badge con el total de invitados
-    badge.textContent = names.length;
-
-    // Subtítulo de acompañantes: solo tiene sentido cuando hay más de un
-    // nombre individual (no aplica al formato "Familia X")
-    const companions = invitadosParam ? names.length - 1 : 0;
-    if (companions > 0) {
-        subtitle.textContent = `(${companions} acompañante${companions > 1 ? 's' : ''})`;
-        subtitle.style.display = 'block';
-    } else {
-        subtitle.style.display = 'none';
-    }
-
-    // Limpiar contenido previo
-    greeting.innerHTML = '';
-
-    names.forEach((name, index) => {
-        const nameSpan = document.createElement('span');
-        const colorIndex = (index % 4) + 1;
-        nameSpan.className = `guest-name color-${colorIndex}`;
-        nameSpan.textContent = name;
-        greeting.appendChild(nameSpan);
-    });
+    const section = document.getElementById('paseSection');
+    if (!section) return;
+    document.getElementById('paseNombre').textContent = name;
+    document.getElementById('paseCantidad').textContent = total;
+    document.getElementById('paseLabel').textContent = total > 1 ? 'Personas' : 'Persona';
 
     section.style.display = 'block';
+    const pd = document.getElementById('paseDivider');
+    if (pd) pd.style.display = 'block';
 }
 
 // Forzar limpieza de caches en clientes antiguos

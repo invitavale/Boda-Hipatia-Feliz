@@ -7,25 +7,18 @@
    5) Código de vestimenta: copiar codigo-vestimenta.jpg; el botón llama a
       openDressCodeModal()  (o showDressCode()). */
 (function () {
-    // Plantilla de muestra: datos de ejemplo
+    // Datos de regalo de Hipatia y Félix
+    // Sin mesa de regalos: el modal abre directo en los datos bancarios.
     const REGALO = {
         mesaRegalosUrl: '',
         titulares: [
             {
-                nombre: 'Hipatia',
+                nombre: 'Hipatia &amp; Félix',
                 cuentas: [
-                    ['Banco · Ahorro', '000-000000-0']
+                    ['Asociación La Nacional de Ahorros y Préstamos', '1460893411']
                 ],
-                cedula: '000-0000000-0',
-                correo: 'hipatia@ejemplo.com'
-            },
-            {
-                nombre: 'Félix',
-                cuentas: [
-                    ['Banco · Ahorro', '000-000000-0']
-                ],
-                cedula: '000-0000000-0',
-                correo: 'felix@ejemplo.com'
+                cedula: '',
+                correo: ''
             }
         ]
     };
@@ -33,8 +26,8 @@
     function holder(h) {
         return '<div class="rg-holder"><div class="rg-holder-name">' + h.nombre + '</div>' +
             h.cuentas.map(function (c) { return row(c[0], c[1]); }).join('') +
-            row('Cédula', h.cedula) +
-            row('Correo', h.correo) +
+            (h.cedula ? row('Cédula', h.cedula) : '') +
+            (h.correo ? row('Correo', h.correo) : '') +
             '</div>';
     }
 
@@ -89,7 +82,8 @@
             const a = btn.dataset.rg;
             if (a === 'close') closeGiftModal();
             else if (a === 'back') showStep('choose');
-            // Plantilla de muestra: 'Datos bancarios' y 'Lista de regalos' no abren
+            else if (a === 'bank') showStep('bank');
+            else if (a === 'mesa' && REGALO.mesaRegalosUrl) window.open(REGALO.mesaRegalosUrl, '_blank', 'noopener');
         });
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') closeGiftModal();
@@ -136,7 +130,10 @@
 
     function openGiftModal() {
         build();
-        showStep('choose');
+        const sinMesa = !REGALO.mesaRegalosUrl;
+        showStep(sinMesa ? 'bank' : 'choose');
+        const back = document.querySelector('#rgBank .rg-back');
+        if (back) back.style.display = sinMesa ? 'none' : '';
         document.getElementById('rgOverlay').classList.add('open');
         document.body.style.overflow = 'hidden';
     }

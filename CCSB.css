@@ -3425,3 +3425,109 @@ body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; }
     .party-section .party-grid > .party-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: min(300px, 100%); }
 }
 @media (min-width: 769px) { .content > section.party-section { padding-bottom: 7rem !important; } }
+
+
+/* ---------- Sección "Tu Pase" (boleto personal del invitado) ---------- */
+.pase-section { text-align: center; }
+.pase-section .section-subtitle { max-width: 280px; margin-left: auto; margin-right: auto; }
+.ticket {
+    --notch: #F8F2E3;
+    display: flex;
+    width: calc(100% - 2rem);
+    max-width: 420px;
+    margin: 1.8rem auto 0.5rem;
+    text-align: left;
+    filter: drop-shadow(0 18px 22px rgba(51, 53, 26, 0.28));
+}
+.ticket-main {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    padding: 1.25rem 1.1rem 1.1rem 1.25rem;
+    background: #FBF7EF;
+    border-radius: 14px 0 0 14px;
+    /* muescas laterales + línea interior dorada */
+    background-image:
+        radial-gradient(circle at 0 50%, var(--notch) 9px, transparent 10px);
+    box-shadow: inset 0 0 0 1px rgba(181, 168, 99, 0.55);
+    color: #33351A;
+}
+.ticket-head { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.8rem; }
+.ticket-mono {
+    width: 30px; height: 30px; flex: none;
+    border-radius: 50%;
+    background: #4E5122; color: #F8F2E3;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Great Vibes', cursive; font-size: 0.95rem;
+    letter-spacing: -0.04em; padding-right: 0.1em; box-sizing: border-box;
+}
+.ticket-caps {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #7A7740;
+}
+.ticket-para { margin: 0; }
+.ticket-nombre {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.75rem, 7.4vw, 2.2rem);
+    line-height: 1.12;
+    color: #4E5122;
+    margin: 0.15rem 0 0.75rem;
+    text-shadow: none !important;
+}
+.ticket-datos {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem;
+    border-top: 1px dashed rgba(122, 119, 64, 0.5);
+    padding-top: 0.65rem;
+}
+.ticket-datos div { display: flex; flex-direction: column; gap: 0.15rem; }
+.ticket-datos .ticket-caps { font-size: 0.52rem; }
+.ticket-datos b {
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #33351A;
+    white-space: nowrap;
+}
+.ticket-stub {
+    position: relative;
+    width: 92px; flex: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.1rem;
+    padding: 1rem 0.4rem;
+    background: #4E5122;
+    color: #F8F2E3;
+    border-radius: 0 14px 14px 0;
+    background-image:
+        radial-gradient(circle at 100% 50%, var(--notch) 9px, transparent 10px),
+        radial-gradient(circle at 0 0, var(--notch) 11px, transparent 12px),
+        radial-gradient(circle at 0 100%, var(--notch) 11px, transparent 12px);
+}
+/* línea perforada entre boleto y talón */
+.ticket-stub::before {
+    content: "";
+    position: absolute;
+    left: -1px; top: 14px; bottom: 14px;
+    border-left: 2px dashed rgba(248, 242, 227, 0.75);
+}
+.ticket-stub .ticket-caps { color: #DDD6AC; }
+.ticket-admite { font-size: 0.52rem; }
+.ticket-num {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 2.7rem;
+    font-weight: 500;
+    line-height: 1;
+}
+.ticket-label { font-size: 0.55rem; letter-spacing: 0.18em; }
+.ticket-barcode {
+    width: 52px; height: 18px;
+    margin-top: 0.7rem;
+    opacity: 0.6;
+    background: repeating-linear-gradient(90deg,
+        #F8F2E3 0 2px, transparent 2px 4px, #F8F2E3 4px 5px, transparent 5px 8px,
+        #F8F2E3 8px 11px, transparent 11px 12px);
+}
