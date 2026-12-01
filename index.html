@@ -25,6 +25,7 @@
     <link rel="preconnect" href="https://www.google.com">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=EB+Garamond:ital,wght@0,400..600;1,400..500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CCSB.css?v=44">
+    <link rel="stylesheet" href="regalo-modal.css?v=9">
         <style>
         /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
         .carousel-track-container {
@@ -642,6 +643,21 @@
             </div>
         </section>
 
+        <!-- Gifts -->
+        <div class="section-divider pincel a-claro" aria-hidden="true"></div>
+        <section class="gifts-section">
+            <div class="gifts-container">
+                <h2 class="section-title">Regalos</h2>
+                <p class="section-subtitle">Poder celebrar contigo es nuestro mejor regalo. Pero si deseas hacernos un obsequio, aquí tienes nuestra lista de regalos y nuestros datos bancarios.</p>
+                
+                <div class="gift-icon modern-icon">
+                    <span class="regalo-medallon"><img src="iconos/anim/regalo-circulo.webp?v=4" alt="Regalo"></span>
+                </div>
+
+                <button class="btn-wedding" onclick="showGifts()">Ver más</button>
+            </div>
+        </section>
+
         <!-- Pase personal del invitado (solo aparece si el link trae ?invitado=) -->
         <div id="paseDivider" class="section-divider pincel a-claro" aria-hidden="true" style="display:none;"></div>
         <section id="paseSection" class="rsvp-section pase-section" style="display:none;">
@@ -728,5 +744,6 @@
         })();
         </script>
         <script src="JAVAB.js?v=33" defer></script>
+        <script src="regalo-modal.js?v=10" defer></script>
 </body>
 </html>
