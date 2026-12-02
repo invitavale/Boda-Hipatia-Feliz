@@ -15,7 +15,7 @@
                 cuentas: [
                     ['Asociación La Nacional de Ahorros y Préstamos', '1460893411']
                 ],
-                cedula: '',
+                cedula: '02300802002',
                 correo: ''
             }
         ]
