@@ -7,10 +7,8 @@
    5) Código de vestimenta: copiar codigo-vestimenta.jpg; el botón llama a
       openDressCodeModal()  (o showDressCode()). */
 (function () {
-    // Datos de regalo de Hipatia y Félix
-    // Sin mesa de regalos: el modal abre directo en los datos bancarios.
+    // Datos de regalo de Hipatia y Félix (solo datos bancarios, sin lista de regalos)
     const REGALO = {
-        mesaRegalosUrl: '',
         titulares: [
             {
                 nombre: 'Hipatia &amp; Félix',
@@ -33,8 +31,6 @@
 
     const ICON_COPY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
     const ICON_CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-    const ICON_BANK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>';
-    const ICON_GIFT = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
 
     function row(label, value) {
         return '<div class="rg-row"><div class="rg-row-text"><span class="rg-label">' + label +
@@ -48,20 +44,7 @@
             '<div id="rgOverlay" class="rg-overlay" role="dialog" aria-modal="true" aria-label="Regalos">' +
               '<div class="rg-sheet">' +
                 '<button type="button" class="rg-close" data-rg="close" aria-label="Cerrar">&times;</button>' +
-                '<div class="rg-choose" id="rgChoose">' +
-                  '<div class="rg-title">Regalos</div>' +
-                  '<p class="rg-sub">Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros:</p>' +
-                  '<button type="button" class="rg-option" data-rg="mesa">' +
-                    '<span class="rg-option-icon">' + ICON_GIFT + '</span>' +
-                    '<span class="rg-option-text"><strong>Lista de regalos</strong><span>Ver nuestra lista de regalos</span></span>' +
-                    '<span class="rg-option-arrow">›</span></button>' +
-                  '<button type="button" class="rg-option" data-rg="bank">' +
-                    '<span class="rg-option-icon">' + ICON_BANK + '</span>' +
-                    '<span class="rg-option-text"><strong>Datos bancarios</strong><span>Transferencia o depósito</span></span>' +
-                    '<span class="rg-option-arrow">›</span></button>' +
-                '</div>' +
-                '<div class="rg-bank rg-hidden" id="rgBank">' +
-                  '<button type="button" class="rg-back" data-rg="back">‹ Volver</button>' +
+                '<div class="rg-bank" id="rgBank">' +
                   '<div class="rg-bank-card">' +
                     '<div class="rg-title">Datos Bancarios</div>' +
                     REGALO.titulares.map(holder).join('') +
@@ -81,18 +64,10 @@
             if (btn.dataset.copy !== undefined) return copyValue(btn);
             const a = btn.dataset.rg;
             if (a === 'close') closeGiftModal();
-            else if (a === 'back') showStep('choose');
-            else if (a === 'bank') showStep('bank');
-            else if (a === 'mesa' && REGALO.mesaRegalosUrl) window.open(REGALO.mesaRegalosUrl, '_blank', 'noopener');
         });
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') closeGiftModal();
         });
-    }
-
-    function showStep(step) {
-        document.getElementById('rgChoose').classList.toggle('rg-hidden', step !== 'choose');
-        document.getElementById('rgBank').classList.toggle('rg-hidden', step !== 'bank');
     }
 
     function copyValue(btn) {
@@ -130,10 +105,6 @@
 
     function openGiftModal() {
         build();
-        const sinMesa = !REGALO.mesaRegalosUrl;
-        showStep(sinMesa ? 'bank' : 'choose');
-        const back = document.querySelector('#rgBank .rg-back');
-        if (back) back.style.display = sinMesa ? 'none' : '';
         document.getElementById('rgOverlay').classList.add('open');
         document.body.style.overflow = 'hidden';
     }
